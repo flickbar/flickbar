@@ -6,6 +6,8 @@ All notable changes to Flickbar are listed here. The format follows
 
 ## [Unreleased]
 
+## [1.3.1] - 2026-12-19
+
 ### Fixed
 
 - Scrolling works again in full-screen windows of some apps, such as Claude and VS Code. Before, Flickbar took the full window as the title bar and stopped all scrolling in it.
@@ -168,7 +170,8 @@ All notable changes to Flickbar are listed here. The format follows
 - **Gestures:** swipe left/right for halves, swipe sideways then up/down for quarters, swipe up to fill the screen, swipe down to restore or minimize, two-finger double-tap to center, pinch out for full screen, pinch in to close, and hold ⌘ while swiping to move a window to another display.
 - Settings let you turn each gesture on or off, add space between windows, and keep gestures off in specific apps.
 
-[Unreleased]: https://github.com/flickbar/flickbar/compare/v1.3.0...HEAD
+[Unreleased]: https://github.com/flickbar/flickbar/compare/v1.3.1...HEAD
+[1.3.1]: https://github.com/flickbar/flickbar/compare/v1.3.0...v1.3.1
 [1.3.0]: https://github.com/flickbar/flickbar/compare/v1.2.0...v1.3.0
 [1.2.0]: https://github.com/flickbar/flickbar/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/flickbar/flickbar/compare/v1.0.0...v1.1.0
