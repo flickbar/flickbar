@@ -6,6 +6,10 @@ All notable changes to Flickbar are listed here. The format follows
 
 ## [Unreleased]
 
+### Fixed
+
+- Scrolling works again in full-screen windows of some apps, such as Claude and VS Code. Before, Flickbar took the full window as the title bar and stopped all scrolling in it.
+
 ## [1.3.0] - 2026-11-11
 
 ### Added
