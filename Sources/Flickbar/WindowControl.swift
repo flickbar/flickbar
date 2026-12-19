@@ -49,9 +49,11 @@ struct AXWindow {
     }
 
     /// The traffic-light buttons sit vertically centred in the title bar (also in tall unified toolbars),
-    /// so mirror the close button's top padding below it.
+    /// so mirror the close button's top padding below it. In full screen some apps park the hidden button
+    /// far outside the title bar (Claude puts it at the bottom of the screen), so trust it only near the top.
     private func titlebarHeight(windowTop: CGFloat) -> CGFloat {
-        guard let close = element.element(kAXCloseButtonAttribute)?.frame else { return Self.fallbackTitlebarHeight }
+        guard let close = element.element(kAXCloseButtonAttribute)?.frame,
+              close.minY >= windowTop, close.maxY <= windowTop + 100 else { return Self.fallbackTitlebarHeight }
         return max(Self.fallbackTitlebarHeight, close.maxY + (close.minY - windowTop) - windowTop)
     }
 
