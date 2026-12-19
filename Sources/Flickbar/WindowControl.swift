@@ -10,6 +10,8 @@ struct AXWindow {
 
     private static let systemWide = AXUIElementCreateSystemWide()
     private static let fallbackTitlebarHeight: CGFloat = 28
+    /// No title bar is taller, so a close button lower than this is hidden somewhere else.
+    private static let maxTitlebarHeight: CGFloat = 100
 
     /// The Accessibility element under `point` (one round trip to the app there, so look it up once per gesture).
     static func element(at point: CGPoint) -> AXUIElement? {
@@ -53,7 +55,7 @@ struct AXWindow {
     /// far outside the title bar (Claude puts it at the bottom of the screen), so trust it only near the top.
     private func titlebarHeight(windowTop: CGFloat) -> CGFloat {
         guard let close = element.element(kAXCloseButtonAttribute)?.frame,
-              close.minY >= windowTop, close.maxY <= windowTop + 100 else { return Self.fallbackTitlebarHeight }
+              close.minY >= windowTop - 1, close.maxY <= windowTop + Self.maxTitlebarHeight else { return Self.fallbackTitlebarHeight }
         return max(Self.fallbackTitlebarHeight, close.maxY + (close.minY - windowTop) - windowTop)
     }
 
